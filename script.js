@@ -12,6 +12,13 @@ let contador = 0; // Variable para contar el puntaje por cada enemigo eliminado
 let ultimoPuntajeMostrado = null;
 const musicaFondo = new Audio("assets/musicafondo.mp3");
 musicaFondo.volume = 0.2;
+let juegoIniciado = false;
+
+let reproducirMusica = function () {
+  musicaFondo.play().catch((error) => {
+    console.error("No se pudo reproducir la música de fondo:", error);
+  });
+};
 
 let actualizarPuntaje = function () {
   if (ultimoPuntajeMostrado !== contador) {
@@ -26,14 +33,17 @@ let detectKeyPress = function (event) {
     return;
   }
 
+  if (!juegoIniciado) {
+    iniciarJuego();
+    return;
+  }
+
   // console.log(presionada); // Nos muestra en consola la tecla que se presiona
   // x = mouseX;  // Guardamos la posición del mouse en x e y cuando se presiona una tecla
   // y = mouseY;  // Guardamos la posición del mouse en x e y cuando se presiona una tecla
 
   if (musicaFondo.paused) {
-    musicaFondo.play().catch((error) => {
-      console.error("No se pudo reproducir la música de fondo:", error);
-    });
+    reproducirMusica();
   } else {
     musicaFondo.pause();
   }
@@ -214,5 +224,18 @@ let gameLoop = function () {
   // Se encarga de borrar y pintar el canvas constantemente
 };
 
-gameLoop(); // Llamar a la función gameLoop para iniciar el bucle del juego
-tareaProgramada(); // Llamar a la función tareaProgramada para iniciar la creación de enemigos
+let iniciarJuego = function () {
+  if (juegoIniciado) {
+    return;
+  }
+
+  juegoIniciado = true;
+  document.getElementById("startOverlay").hidden = true;
+  reproducirMusica();
+  gameLoop();
+  tareaProgramada();
+};
+
+document
+  .getElementById("startOverlay")
+  .addEventListener("click", iniciarJuego);

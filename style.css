@@ -275,6 +275,62 @@ h1 span {
   font-style: normal;
 }
 
+.start-overlay {
+  position: fixed;
+  z-index: 5;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(3, 7, 12, 0.62);
+  backdrop-filter: blur(3px);
+}
+
+.start-overlay[hidden] {
+  display: none;
+}
+
+.start-button {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  max-width: min(100%, 390px);
+  padding: 28px 32px;
+  border: 1px solid rgba(108, 244, 221, 0.35);
+  border-radius: 14px;
+  color: #e9f2f7;
+  background: linear-gradient(145deg, rgba(20, 33, 41, 0.98), rgba(8, 13, 20, 0.98));
+  box-shadow: 0 18px 70px rgba(0, 0, 0, 0.5), inset 0 1px rgba(220, 255, 249, 0.08);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+
+.start-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.start-icon {
+  color: var(--accent);
+  font-size: 30px;
+}
+
+.start-button strong {
+  font-size: 20px;
+}
+
+.start-button small,
+.start-prompt {
+  color: #9baab3;
+  font-size: 13px;
+}
+
+.start-prompt {
+  margin-top: 6px;
+  color: var(--accent);
+}
+
 @media (pointer: coarse), (max-width: 600px) {
   .desktop-hint {
     display: none;
