@@ -1,34 +1,82 @@
 <!doctype html>
 
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <meta name="theme-color" content="#080b12" />
+    <title>Defensa Orbital | Arcade</title>
     <link rel="icon" href="data:," />
     <link rel="stylesheet" href="style.css" />
   </head>
 
-  <!-- onkeypress="detectKeyPress(event)" // Solo detecta las letras
-  // Lo ponemos dentro del body para que detecte la tecla presionada en cualquier //parte
-  de la página, no solo en el canvas -->
+  <body>
+    <main class="arcade-shell">
+      <header class="arcade-header">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">✦</span>
+          <div>
+            <p class="eyebrow">CABINA ARCADE <span>·</span> 01</p>
+            <h1>Defensa <span>Orbital</span></h1>
+          </div>
+        </div>
 
-  <body 
-  onkeydown="detectKeyPress(event)"  // Detecta todas las teclas, incluso las flechas
-  >
+        <div class="score-card" aria-label="Puntuación">
+          <span class="score-label">PUNTUACIÓN</span>
+          <output id="scoreValue" class="score-value" aria-live="polite"
+            >0</output
+          >
+        </div>
+      </header>
 
-    <canvas
-      id="gameCanvas"
-      width="1350"
-      height="575"
-      onclick="disparar()"
-      onmousemove="detectMousePosition(event)"
-      //onkeydown="detectKeyPress(event)"  // Detecta todas las teclas solo dentro del canvas
-    >
+      <div class="play-area">
+        <section class="game-frame" aria-label="Partida de Defensa Orbital">
+          <div class="frame-bar">
+            <span
+              ><i class="live-dot" aria-hidden="true"></i> SEÑAL ACTIVA</span
+            >
+            <span class="frame-resolution">1350 <b>×</b> 575</span>
+          </div>
+          <canvas
+            id="gameCanvas"
+            width="1350"
+            height="575"
+            aria-label="Campo de juego; mueve la nave y dispara a los enemigos"
+            aria-describedby="desktopHelp touchHelp"
+          ></canvas>
+          <div class="frame-bottom" aria-hidden="true">
+            <span>SECTOR 07</span>
+            <span class="frame-coordinates">● &nbsp; SISTEMA ESTABLE</span>
+          </div>
+        </section>
 
-      <h6>  Pulsa un botón para reproducir la musica de fondo</h6>
-
-    </canvas>
+        <aside class="mission-note" aria-label="Reglas de puntuación">
+          <span class="mission-orbit" aria-hidden="true">✦</span>
+          <p>
+            <b>OBJETIVO DE MISIÓN</b
+            ><span
+              >Despeja el sector: cada impacto suma 100 puntos; las amenazas que
+              escapan restan 100.</span
+            >
+          </p>
+          <span class="mission-code">SECTOR<br /><strong>07</strong></span>
+        </aside>
+        <footer class="arcade-footer">
+          <p id="desktopHelp" class="desktop-hint">
+            <span class="help-icon" aria-hidden="true">⌨</span>
+            Pulsa cualquier tecla para activar la música
+          </p>
+          <p id="touchHelp" class="touch-hint">
+            <span class="touch-instruction"><b>DESLIZA</b> para mover</span>
+            <span class="touch-divider" aria-hidden="true"></span>
+            <span class="touch-instruction"><b>TOCA</b> para disparar</span>
+          </p>
+          <span class="footer-tag"
+            >LISTO PARA JUGAR <i aria-hidden="true">✦</i></span
+          >
+        </footer>
+      </div>
+    </main>
 
     <script src="script.js"></script>
   </body>

@@ -1,13 +1,22 @@
 let canvas = document.getElementById("gameCanvas");
 let ctx = canvas.getContext("2d");
+let scoreValue = document.getElementById("scoreValue");
 let animationFrameId;
-let mouseX;
-let mouseY;
+let mouseX = 675;
+let mouseY = 287;
 //let presionada = "w"; // Variable para almacenar la tecla presionada, por defecto es "w"
 //let x, y;  // Variables para almacenar la posición del mouse cuando se presiona una tecla con dos naves
 let enemigos = []; // Array para almacenar los enemigos
 let balas = []; // Array para almacenar las balas
 let contador = 0; // Variable para contar el puntaje por cada enemigo eliminado
+let ultimoPuntajeMostrado = null;
+
+let actualizarPuntaje = function () {
+  if (ultimoPuntajeMostrado !== contador) {
+    scoreValue.textContent = contador;
+    ultimoPuntajeMostrado = contador;
+  }
+};
 
 let detectKeyPress = function (event) {
   presionada = event.key;
@@ -19,6 +28,8 @@ let detectKeyPress = function (event) {
   musicaFondo.volume = 0.2; // Establece el volumen de la musica de fondo
   musicaFondo.play(); // Reproduce la musica de fondo
 };
+
+document.addEventListener("keydown", detectKeyPress);
 
 let tareaProgramada = function () {
   setInterval(() => {
@@ -103,14 +114,7 @@ let render = function () {
     }
   }
 
-  ctx.font = "20px Arial";
-  ctx.fillStyle = "white";
-  ctx.fillText("Score: " + contador, 625, 50);
-  ctx.fillText(
-    "Pulsa cualquier tecla una vez para reproducir la música de fondo",
-    10,
-    570,
-  );
+  actualizarPuntaje();
 };
 
 // MOVER DOS NAVES AL MISMO TIEMPO
@@ -137,10 +141,42 @@ let render = function () {
 // };
 
 let detectMousePosition = function (event) {
-  //console.log(event); // Nos muestra en consola la posición del mouse cada vez que lo cambiamos sobre el canvas
-  mouseX = event.clientX;
-  mouseY = event.clientY;
+  // Convierte las coordenadas visuales del canvas a sus coordenadas reales.
+  const bounds = canvas.getBoundingClientRect();
+  if (bounds.width === 0 || bounds.height === 0) {
+    return;
+  }
+
+  mouseX =
+    (event.clientX - bounds.left) * (canvas.width / bounds.width);
+  mouseY =
+    (event.clientY - bounds.top) * (canvas.height / bounds.height);
+
+  mouseX = Math.max(0, Math.min(canvas.width - 50, mouseX));
+  mouseY = Math.max(0, Math.min(canvas.height - 50, mouseY));
 };
+
+canvas.addEventListener("pointermove", function (event) {
+  if (!event.isPrimary) {
+    return;
+  }
+  event.preventDefault();
+  detectMousePosition(event);
+});
+
+canvas.addEventListener("pointerdown", function (event) {
+  if (!event.isPrimary) {
+    return;
+  }
+
+  event.preventDefault();
+  detectMousePosition(event);
+  disparar();
+
+  if (typeof canvas.setPointerCapture === "function") {
+    canvas.setPointerCapture(event.pointerId);
+  }
+});
 
 const efectoDisparo = new Audio("assets/shoot.wav"); // Crea un objeto de audio para el efecto de disparo
 

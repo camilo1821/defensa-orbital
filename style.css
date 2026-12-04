@@ -1,3 +1,474 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: dark;
+  font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+  background: #080b12;
+  color: #e9f2f7;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --accent: #6cf4dd;
+  --muted: #82909c;
+  --line: rgba(165, 211, 221, 0.16);
+}
+
+html,
+body {
+  width: 100%;
+  min-width: 0;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background:
+    radial-gradient(ellipse at 50% 46%, rgba(37, 76, 91, 0.2), transparent 49%),
+    linear-gradient(rgba(82, 119, 132, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(82, 119, 132, 0.035) 1px, transparent 1px),
+    #080b12;
+  background-size: auto, 36px 36px, 36px 36px, auto;
+}
+
+.arcade-shell {
+  width: min(100%, 1600px);
+  height: 100%;
+  margin: 0 auto;
+  padding: clamp(14px, 3.2vh, 34px) clamp(14px, 2vw, 40px);
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: clamp(14px, 2.8vh, 28px);
+}
+
+.play-area {
+  min-height: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: clamp(14px, 2.4vh, 24px);
+}
+
+.arcade-header,
+.brand,
+.score-card,
+.frame-bar,
+.frame-bottom,
+.arcade-footer,
+.desktop-hint,
+.touch-hint {
+  display: flex;
+  align-items: center;
+}
+
+.arcade-header {
+  justify-content: space-between;
+  min-height: 54px;
+}
+
+.brand {
+  gap: 13px;
+}
+
+.brand-mark {
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(108, 244, 221, 0.34);
+  border-radius: 11px;
+  color: var(--accent);
+  background: linear-gradient(145deg, rgba(108, 244, 221, 0.13), rgba(108, 244, 221, 0.025));
+  box-shadow: inset 0 0 16px rgba(108, 244, 221, 0.07);
+  font-size: 19px;
+}
+
+.eyebrow,
+.score-label,
+.frame-bar,
+.frame-bottom,
+.footer-tag {
+  font-family: "Arial Narrow", "Segoe UI", sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.eyebrow {
+  margin: 0 0 3px;
+  color: var(--muted);
+}
+
+.eyebrow span {
+  color: var(--accent);
+}
+
+h1 {
+  margin: 0;
+  color: #f2f6f7;
+  font-size: clamp(17px, 2vw, 22px);
+  font-weight: 650;
+  letter-spacing: 0.015em;
+}
+
+h1 span {
+  color: var(--accent);
+}
+
+.score-card {
+  min-width: 118px;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 8px 13px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(16, 24, 33, 0.8);
+}
+
+.score-label {
+  color: var(--muted);
+  letter-spacing: 0.1em;
+}
+
+.score-value {
+  color: var(--accent);
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.game-frame {
+  --frame-width: min(
+    calc(100% - 18px),
+    calc((100dvh - 220px) * 2.347826087)
+  );
+  width: var(--frame-width);
+  justify-self: center;
+  align-self: center;
+  padding: 0 9px;
+  border: 1px solid rgba(108, 244, 221, 0.24);
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(108, 244, 221, 0.075), rgba(15, 23, 31, 0.9) 22%, rgba(15, 23, 31, 0.9) 78%, rgba(108, 244, 221, 0.045));
+  box-shadow:
+    0 18px 70px rgba(0, 0, 0, 0.34),
+    0 0 34px rgba(29, 151, 145, 0.06),
+    inset 0 1px rgba(220, 255, 249, 0.06);
+}
+
+.frame-bar,
+.frame-bottom {
+  height: 27px;
+  justify-content: space-between;
+  color: #92a7af;
+  font-size: 9px;
+  letter-spacing: 0.13em;
+}
+
+.frame-bar {
+  padding: 0 3px;
+}
+
+.frame-resolution {
+  color: #62727d;
+  font-family: "Consolas", "Courier New", monospace;
+  letter-spacing: 0.08em;
+}
+
+.frame-resolution b {
+  color: var(--accent);
+  font-weight: 400;
+}
+
+.live-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px rgba(108, 244, 221, 0.8);
+}
+
 #gameCanvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1350 / 575;
+  border: 1px solid rgba(133, 216, 223, 0.2);
   cursor: none;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.frame-bottom {
+  height: 28px;
+  padding: 0 3px;
+  color: #71838e;
+}
+
+.frame-coordinates {
+  color: #789a98;
+}
+
+.arcade-footer {
+  min-height: 30px;
+  justify-content: space-between;
+  color: #9baab3;
+}
+
+.mission-note {
+  display: none;
+}
+
+.desktop-hint,
+.touch-hint {
+  gap: 9px;
+  margin: 0;
+  font-size: 12px;
+}
+
+.help-icon {
+  color: var(--accent);
+  font-size: 16px;
+}
+
+.touch-hint {
+  display: none;
+}
+
+.touch-instruction {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+  white-space: nowrap;
+}
+
+.touch-instruction b {
+  color: var(--accent);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+
+.touch-divider {
+  width: 1px;
+  height: 17px;
+  margin: 0 7px;
+  background: var(--line);
+}
+
+.footer-tag {
+  color: #72838d;
+  letter-spacing: 0.12em;
+}
+
+.footer-tag i {
+  margin-left: 5px;
+  color: var(--accent);
+  font-style: normal;
+}
+
+@media (pointer: coarse), (max-width: 600px) {
+  .desktop-hint {
+    display: none;
+  }
+
+  .touch-hint {
+    display: flex;
+  }
+
+  .mission-note {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: min(100%, 430px);
+    justify-self: center;
+    padding: 11px 14px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: linear-gradient(110deg, rgba(20, 33, 41, 0.94), rgba(13, 19, 27, 0.94));
+    box-shadow: inset 0 1px rgba(220, 255, 249, 0.035);
+  }
+
+  .mission-orbit {
+    width: 31px;
+    height: 31px;
+    flex: 0 0 31px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(108, 244, 221, 0.25);
+    border-radius: 50%;
+    color: var(--accent);
+    box-shadow: 0 0 15px rgba(108, 244, 221, 0.08);
+  }
+
+  .mission-note p {
+    display: grid;
+    gap: 3px;
+    margin: 0;
+    color: #9baab3;
+    font-size: 11px;
+    line-height: 1.35;
+  }
+
+  .mission-note p b {
+    color: #c5d4d8;
+    font-size: 9px;
+    letter-spacing: 0.14em;
+  }
+
+  .mission-code {
+    margin-left: auto;
+    color: #647781;
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 8px;
+    letter-spacing: 0.1em;
+    line-height: 1.3;
+    text-align: center;
+  }
+
+  .mission-code strong {
+    color: var(--accent);
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 600px) {
+  .arcade-shell {
+    padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+    gap: clamp(12px, 2.5vh, 22px);
+  }
+
+  .arcade-header {
+    min-height: 46px;
+  }
+
+  .brand {
+    gap: 9px;
+  }
+
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+  }
+
+  .eyebrow {
+    font-size: 8px;
+    letter-spacing: 0.14em;
+  }
+
+  h1 {
+    font-size: 16px;
+  }
+
+  .score-card {
+    min-width: 107px;
+    gap: 9px;
+    padding: 6px 9px;
+  }
+
+  .score-label {
+    font-size: 8px;
+  }
+
+  .score-value {
+    font-size: 19px;
+  }
+
+  .game-frame {
+    --frame-width: min(
+      calc(100vw - 32px),
+      calc((100dvh - 205px) * 2.347826087)
+    );
+    padding: 0 6px;
+    border-radius: 9px;
+  }
+
+  .frame-bar,
+  .frame-bottom {
+    height: 23px;
+    font-size: 8px;
+  }
+
+  .arcade-footer {
+    min-height: 44px;
+    justify-content: center;
+  }
+
+  .touch-hint {
+    min-height: 42px;
+    padding: 0 11px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: rgba(16, 24, 33, 0.72);
+    font-size: 12px;
+  }
+
+  .footer-tag {
+    display: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .arcade-shell {
+    padding-right: 9px;
+    padding-left: 9px;
+  }
+
+  .game-frame {
+    --frame-width: min(
+      calc(100vw - 22px),
+      calc((100dvh - 195px) * 2.347826087)
+    );
+  }
+
+  .touch-hint {
+    gap: 4px;
+    padding: 0 7px;
+    font-size: 11px;
+  }
+
+  .touch-divider {
+    margin: 0 3px;
+  }
+}
+
+@media (max-height: 460px) and (orientation: landscape) {
+  .arcade-shell {
+    padding-top: 8px;
+    padding-bottom: 8px;
+    gap: 8px;
+  }
+
+  .arcade-header {
+    min-height: 37px;
+  }
+
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+  }
+
+  .game-frame {
+    --frame-width: min(
+      calc(100% - 18px),
+      calc((100dvh - 136px) * 2.347826087)
+    );
+  }
+
+  .frame-bar,
+  .frame-bottom {
+    height: 20px;
+  }
+
+  .arcade-footer {
+    min-height: 24px;
+  }
 }
