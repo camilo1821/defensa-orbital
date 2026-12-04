@@ -10,6 +10,8 @@ let enemigos = []; // Array para almacenar los enemigos
 let balas = []; // Array para almacenar las balas
 let contador = 0; // Variable para contar el puntaje por cada enemigo eliminado
 let ultimoPuntajeMostrado = null;
+const musicaFondo = new Audio("assets/musicafondo.mp3");
+musicaFondo.volume = 0.2;
 
 let actualizarPuntaje = function () {
   if (ultimoPuntajeMostrado !== contador) {
@@ -20,13 +22,21 @@ let actualizarPuntaje = function () {
 
 let detectKeyPress = function (event) {
   presionada = event.key;
+  if (event.repeat) {
+    return;
+  }
+
   // console.log(presionada); // Nos muestra en consola la tecla que se presiona
   // x = mouseX;  // Guardamos la posición del mouse en x e y cuando se presiona una tecla
   // y = mouseY;  // Guardamos la posición del mouse en x e y cuando se presiona una tecla
 
-  const musicaFondo = new Audio("assets/musicafondo.mp3"); // Crea un objeto de audio para la musica de fondo
-  musicaFondo.volume = 0.2; // Establece el volumen de la musica de fondo
-  musicaFondo.play(); // Reproduce la musica de fondo
+  if (musicaFondo.paused) {
+    musicaFondo.play().catch((error) => {
+      console.error("No se pudo reproducir la música de fondo:", error);
+    });
+  } else {
+    musicaFondo.pause();
+  }
 };
 
 document.addEventListener("keydown", detectKeyPress);
