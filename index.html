@@ -1,0 +1,35 @@
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <!-- onkeypress="detectKeyPress(event)" // Solo detecta las letras
+  // Lo ponemos dentro del body para que detecte la tecla presionada en cualquier //parte
+  de la página, no solo en el canvas -->
+
+  <body 
+  onkeydown="detectKeyPress(event)"  // Detecta todas las teclas, incluso las flechas
+  >
+
+    <canvas
+      id="gameCanvas"
+      width="1350"
+      height="575"
+      onclick="disparar()"
+      onmousemove="detectMousePosition(event)"
+      //onkeydown="detectKeyPress(event)"  // Detecta todas las teclas solo dentro del canvas
+    >
+
+      <h6>  Pulsa un botón para reproducir la musica de fondo</h6>
+
+    </canvas>
+
+    <script src="script.js"></script>
+  </body>
+</html>
